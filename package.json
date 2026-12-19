@@ -49,9 +49,6 @@
     "locale",
     "icon.svg",
     "README.md",
-    "README.en.md",
-    "DEPLOY.md",
-    "DEPLOY.en.md",
     "LICENSE"
   ],
   "engines": {
