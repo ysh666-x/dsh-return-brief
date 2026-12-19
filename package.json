@@ -1,6 +1,6 @@
 {
   "name": "dsh-return-brief",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "回来简报：DeepSeek Harness（DSH）离开后回来时的确定性简报——待决审批/问题、进展、停滞，不调用模型。 | Deterministic return brief for DeepSeek Harness sessions: pending approvals and questions, progress, stalls; no LLM calls.",
   "type": "module",
   "main": "lib/index.js",
