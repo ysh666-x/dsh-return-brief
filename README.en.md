@@ -2,9 +2,9 @@
 
 **A deterministic return brief plugin for DeepSeek Harness (DSH).** When you come back to a long-running agent session, the first thing you see is a small card above the composer — pending approvals and questions, what got done while you were away, and whether the agent is stuck — not a wall of streamed output or a 40-minute-old approval box.
 
-[中文 README](README.md) · [Implementation spec (Chinese)](SPEC.md)
+[中文 README](README.md) · [Deployment guide](DEPLOY.en.md) · [Implementation spec (Chinese)](SPEC.md)
 
-> Keywords: **DeepSeek Harness plugin**, **DSH plugin**, **DSH 插件**, **return brief**, **session brief**, **agent session summary**, **pending approvals**, **approval notification**, **approval reminder**, **long-running agent**, **coding agent**, **no LLM calls**, **no model**, **deterministic**, **local-first**, **回来简报**, **决策队列**, **长任务通知**.
+> Keywords: **DeepSeek Harness plugin**, **DSH plugin**, **DSH 插件**, **DSH 插件部署**, **部署教程**, **return brief**, **session brief**, **agent session summary**, **pending approvals**, **approval notification**, **approval reminder**, **long-running agent**, **coding agent**, **no LLM calls**, **no model**, **deterministic**, **local-first**, **回来简报**, **决策队列**, **长任务通知**, **deployment tutorial**, **install guide**.
 
 ---
 
@@ -56,37 +56,22 @@ This plugin is built for the **“you left and came back”** moment. It gives y
 - **Copy brief** — one click copies the current text.
 - **`/brief` command** — ask for the same brief on demand; no model turn.
 
-## Install
+## Deployment in 3 steps
 
-Requires **DSH ≥ 0.2.2-rc.5** (developed on 0.2.2-rc.5), **Node ≥ 22**.
+1. Open DSH and click **Plugins** in the left sidebar, then **Add plugin**.
+2. Enter the repository URL and click **Install**:
 
-### From GitHub
+   ```text
+   https://github.com/ysh666-x/dsh-return-brief
+   ```
 
-```sh
-dsh plugin --profile <profile> add github:ysh666-x/dsh-return-brief
-```
+3. When installation finishes, click **Enable now**. If you do not see that button, return to the Plugins list and switch **dsh-return-brief** on.
 
-Or open **Plugins → Add plugin** in DSH and enter:
+Restart DSH and refresh the page. Type `/brief` and press Enter in any session; a brief means it worked.
 
-```text
-ysh666-x/dsh-return-brief
-```
+Requires **DSH ≥ 0.2.2-rc.5**, **Node ≥ 22**. Command-line install, the local-folder method when GitHub is unreachable, settings, upgrade/uninstall, and troubleshooting are in the **[full deployment guide](DEPLOY.en.md)**. The three steps above are enough for most people.
 
-or the repository URL:
-
-```text
-https://github.com/ysh666-x/dsh-return-brief
-```
-
-After installation, enable **dsh-return-brief** in Plugins, restart DSH, and refresh the page.
-
-### From a local directory (development)
-
-```sh
-dsh plugin --profile <profile> add /absolute/path/to/dsh-return-brief
-```
-
-or paste the absolute directory into Plugins → Add plugin. There is no build step: the Host half is `lib/index.js`, the browser half is `lib/client.js`, and the directory itself is installable.
+There is no build step: the Host half is `lib/index.js`, the browser half is `lib/client.js`, and the directory itself is installable.
 
 ## Usage
 
@@ -179,6 +164,7 @@ dsh-return-brief/
 ├─ locale/{zh,en}.json    # Plugin Manager title and description
 ├─ test/                  # node:test unit tests
 ├─ SPEC.md                # implementation spec (Chinese)
+├─ DEPLOY.md / DEPLOY.en.md # deployment guide (3 steps, local install, troubleshooting)
 ├─ icon.svg
 ├─ README.md / README.en.md
 └─ LICENSE

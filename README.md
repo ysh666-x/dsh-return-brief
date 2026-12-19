@@ -3,9 +3,9 @@
 **DeepSeek Harness（DSH）插件：离开后回来，30 秒内知道该做什么。**  
 A deterministic **return brief** plugin for **DeepSeek Harness (DSH)**: when you come back to a long-running agent session, the first thing you see is not a wall of streamed output or a 40-minute-old approval box, but one small card of facts — what is waiting for you, what got done, and whether the agent is stuck.
 
-[English README](README.en.md) · [实现规格](SPEC.md)
+[English README](README.en.md) · [部署教程](DEPLOY.md) · [实现规格](SPEC.md)
 
-> 关键词 / Search terms: **DeepSeek Harness 插件**, **DSH 插件**, **DSH plugin**, **DSH 扩展**, **回来简报**, **离开后简报**, **决策队列**, **审批等待提醒**, **长任务通知**, **智能体任务摘要**, **session brief**, **return brief**, **approval notification**, **pending approvals**, **agent session summary**, **no-LLM summary**, **without LLM calls**, **coding agent**.
+> 关键词 / Search terms: **DeepSeek Harness 插件**, **DSH 插件**, **DSH plugin**, **DSH 扩展**, **DSH 插件安装**, **DSH 插件部署**, **部署教程**, **回来简报**, **离开后简报**, **决策队列**, **审批等待提醒**, **长任务通知**, **智能体任务摘要**, **session brief**, **return brief**, **approval notification**, **pending approvals**, **agent session summary**, **no-LLM summary**, **without LLM calls**, **coding agent**, **deployment tutorial**.
 
 ---
 
@@ -57,37 +57,22 @@ A deterministic **return brief** plugin for **DeepSeek Harness (DSH)**: when you
 - **复制简报**：一键复制当前文字，发给同事或记到笔记里。
 - **`/brief` 命令**：不想等返回触发时，随时手动看同一份内容；不产生模型回合。
 
-## 安装
+## 部署教程（3 步）
 
-需要 **DSH ≥ 0.2.2-rc.5**（在 0.2.2-rc.5 上开发）、**Node ≥ 22**。
+1. 打开 DSH，点左侧 **Plugins**（插件）→ **Add plugin**（添加插件）。
+2. 填入仓库地址，点 **Install**（安装）：
 
-### 从 GitHub 安装
+   ```text
+   https://github.com/ysh666-x/dsh-return-brief
+   ```
 
-```sh
-dsh plugin --profile <profile> add github:ysh666-x/dsh-return-brief
-```
+3. 安装完成后点 **Enable now**（立即启用）；没有这个按钮时回到 Plugins 列表，把 **dsh-return-brief** 的开关打开。
 
-也可以在 DSH 客户端里打开 **Plugins → Add plugin**，填入：
+重启 DSH 并刷新页面。打开任意会话，输入 `/brief` 回车，能看到简报就成功了。
 
-```text
-ysh666-x/dsh-return-brief
-```
+需要 **DSH ≥ 0.2.2-rc.5**、**Node ≥ 22**。命令行安装、GitHub 打不开时的本地文件夹安装、设置、升级/卸载和常见问题，都在 **[完整的部署教程 DEPLOY.md](DEPLOY.md)**。不想看长文的话，照上面三步做就行。
 
-或仓库地址：
-
-```text
-https://github.com/ysh666-x/dsh-return-brief
-```
-
-安装后在 Plugins 中启用 **dsh-return-brief**，重启 DSH 并刷新页面。
-
-### 本地目录安装（开发时）
-
-```sh
-dsh plugin --profile <profile> add /absolute/path/to/dsh-return-brief
-```
-
-或在 Plugins → Add plugin 里填本地绝对路径。插件没有构建步骤：Host 代码在 `lib/index.js`，浏览器代码在 `lib/client.js`，整个目录就是可安装的包。
+插件没有构建步骤：Host 代码在 `lib/index.js`，浏览器代码在 `lib/client.js`，整个目录就是可安装的包。
 
 ## 使用
 
@@ -190,6 +175,7 @@ dsh-return-brief/
 ├─ locale/{zh,en}.json    # 插件管理器的标题与说明
 ├─ test/                  # node:test 单测
 ├─ SPEC.md                # 实现规格（数据模型、触发、UI、验收）
+├─ DEPLOY.md / DEPLOY.en.md  # 部署教程（三步安装、本地安装、排错）
 ├─ icon.svg
 ├─ README.md / README.en.md
 └─ LICENSE
@@ -197,7 +183,7 @@ dsh-return-brief/
 
 ## 关键词 / Keywords
 
-DeepSeek Harness, DeepSeek Harness plugin, DSH, DSH plugin, DSH 插件, DeepSeek 插件, 回来简报, 离开后简报, 回来摘要, 决策队列, 待决审批, 审批等待提醒, 审批卡住, 长任务, 长任务通知, 智能体, AI agent, coding agent, session brief, return brief, session summary, approval pending, approval notification, question pending, no model call, no LLM summary, deterministic, local-first, privacy, plugin.
+DeepSeek Harness, DeepSeek Harness plugin, DSH, DSH plugin, DSH 插件, DeepSeek 插件, DSH 插件安装, DSH 插件部署, 部署教程, 回来简报, 离开后简报, 回来摘要, 决策队列, 待决审批, 审批等待提醒, 审批卡住, 长任务, 长任务通知, 智能体, AI agent, coding agent, session brief, return brief, session summary, approval pending, approval notification, question pending, no model call, no LLM summary, deterministic, local-first, privacy, plugin, deployment tutorial, install guide.
 
 ## License
 
