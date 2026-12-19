@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Return brief",
+    "description": "When you return to a DeepSeek Harness session, shows a deterministic card above the composer: pending approvals and questions, why the last turn ended, progress and suspected loops while you were away — with no model calls. Also provides /brief; set the away threshold and the two display limits (any non-negative integer) under Plugins → Return brief → Configure."
+  }
+}

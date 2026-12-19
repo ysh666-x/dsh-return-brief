@@ -1,0 +1,79 @@
+{
+  "name": "dsh-return-brief",
+  "version": "0.1.0",
+  "description": "回来简报：DeepSeek Harness（DSH）离开后回来时的确定性简报——待决审批/问题、进展、停滞，不调用模型。 | Deterministic return brief for DeepSeek Harness sessions: pending approvals and questions, progress, stalls; no LLM calls.",
+  "type": "module",
+  "main": "lib/index.js",
+  "license": "MIT",
+  "author": "ysh666-x",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ysh666-x/dsh-return-brief.git"
+  },
+  "homepage": "https://github.com/ysh666-x/dsh-return-brief#readme",
+  "bugs": {
+    "url": "https://github.com/ysh666-x/dsh-return-brief/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "plugin",
+    "return-brief",
+    "brief",
+    "session-brief",
+    "approval",
+    "approvals",
+    "notification",
+    "agent",
+    "ai-agent",
+    "coding-agent",
+    "long-running",
+    "回来简报",
+    "决策队列",
+    "审批提醒",
+    "任务摘要"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.2-rc.5"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.19.0"
+  }
+}

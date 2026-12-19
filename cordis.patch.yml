@@ -1,0 +1,7 @@
+# dsh-return-brief bundle patch.
+# One row mounts both halves: the host (returnBrief projection + /brief) and
+# the browser module (the return-brief card in the composer input dock and
+# its settings page).
+- insert:
+    - id: return-brief
+      name: dsh-return-brief
